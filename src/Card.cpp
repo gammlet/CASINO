@@ -26,8 +26,8 @@ std::string Card::toString() const {
     std::string suitText;
     switch (suit_) {
         case Suit::Clubs:    suitText = "♣"; break;  // ♣
-        case Suit::Diamonds: suitText = "♦"; break;  // ♦
-        case Suit::Hearts:   suitText = "♥"; break;  // ♥
+        case Suit::Diamonds: suitText = "\033[31m♦\033[0m"; break;  // ♦
+        case Suit::Hearts:   suitText = "\033[31m♥\033[0m"; break;  // ♥
         case Suit::Spades:   suitText = "♠"; break;  // ♠
     }
 
