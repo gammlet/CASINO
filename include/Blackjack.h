@@ -9,7 +9,7 @@
 class Blackjack : public Game {
 public:
     std::string getName() const override;
-    void playRound(Player& player) override;
+    bool playRound(Player& player) override;
 
 private:
     void dealInitialCards();

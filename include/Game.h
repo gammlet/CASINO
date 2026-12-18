@@ -15,5 +15,7 @@ public:
     virtual std::string getName() const = 0;
 
     // Play one full round with the player: take a bet, play, pay out.
-    virtual void playRound(Player& player) = 0;
+    // Returns true after a hand is played, or false if the player chose to
+    // return to the main menu before betting.
+    virtual bool playRound(Player& player) = 0;
 };

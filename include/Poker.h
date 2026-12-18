@@ -30,7 +30,7 @@ const char* categoryName(HandCategory category);
 class Poker : public Game {
 public:
     std::string getName() const override;
-    void playRound(Player& player) override;
+    bool playRound(Player& player) override;
 
 private:
     void showHand(const Hand& hand, bool numbered) const;

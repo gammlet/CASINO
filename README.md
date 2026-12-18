@@ -53,8 +53,10 @@ data/      save file (created at runtime)
 
 ## How to play
 
-Enter your name, then pick a game from the menu by number. Your chips are saved
-after every round. If you run out, the house gives you a fresh 500.
+Enter your name, then pick a game from the menu by number. After each hand you
+stay in the same game and can play again immediately. Type `Q` at the bet prompt
+to return to the main menu. Your chips are saved after every hand. If you run out,
+the house gives you a fresh 500.
 
 **Blackjack**
 1. Place a bet.

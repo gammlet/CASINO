@@ -110,12 +110,13 @@ const char* categoryName(HandCategory category) {
 
 std::string Poker::getName() const { return "Poker (Five-Card Draw)"; }
 
-void Poker::playRound(Player& player) {
+bool Poker::playRound(Player& player) {
     std::cout << "\n--- Poker: Five-Card Draw ---\n";
     std::cout << "You have " << player.getChips() << " chips.\n";
 
-    int bet = input::readInt("Your bet: ", 1, player.getChips());
-    player.placeBet(bet);
+    std::optional<int> bet = input::readIntOrQuit("Your bet (Q for menu): ", 1, player.getChips());
+    if (!bet) return false;
+    player.placeBet(*bet);
 
     // Fresh deck every round: 10 cards dealt + up to 6 swapped is well under 52.
     deck_.reset();
@@ -139,13 +140,13 @@ void Poker::playRound(Player& player) {
     if (choice == 'F') {
         std::cout << "You fold and lose " << player.getBet() << " chips.\n";
         player.loseBet();
-        return;
+        return true;
     }
 
     if (computerFolds(computerHand_)) {
         std::cout << "The computer folds! You win " << player.getBet() << " chips.\n";
         player.winBet(2.0);
-        return;
+        return true;
     }
 
     std::cout << "\nShowdown!\n";
@@ -165,6 +166,7 @@ void Poker::playRound(Player& player) {
         std::cout << "It's a tie. Your bet is returned.\n";
         player.pushBet();
     }
+    return true;
 }
 
 void Poker::showHand(const Hand& hand, bool numbered) const {
