@@ -31,6 +31,24 @@ int readInt(const std::string& prompt, int min, int max) {
     }
 }
 
+std::optional<int> readIntOrQuit(const std::string& prompt, int min, int max) {
+    while (true) {
+        std::string line = readLine(prompt);
+        if (line.size() == 1 &&
+            std::toupper(static_cast<unsigned char>(line[0])) == 'Q') {
+            return std::nullopt;
+        }
+        std::istringstream iss(line);
+        int value;
+        char extra;
+        if (iss >> value && !(iss >> extra) && value >= min && value <= max) {
+            return value;
+        }
+        std::cout << "  Please enter a number from " << min << " to " << max
+                  << ", or Q to return to the menu.\n";
+    }
+}
+
 char readChoice(const std::string& prompt, const std::string& allowed) {
     while (true) {
         std::string line = readLine(prompt);

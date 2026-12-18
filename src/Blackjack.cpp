@@ -6,12 +6,13 @@
 
 std::string Blackjack::getName() const { return "Blackjack"; }
 
-void Blackjack::playRound(Player& player) {
+bool Blackjack::playRound(Player& player) {
     std::cout << "\n--- Blackjack ---\n";
     std::cout << "You have " << player.getChips() << " chips.\n";
 
-    int bet = input::readInt("Your bet: ", 1, player.getChips());
-    player.placeBet(bet);
+    std::optional<int> bet = input::readIntOrQuit("Your bet (Q for menu): ", 1, player.getChips());
+    if (!bet) return false;
+    player.placeBet(*bet);
 
     if (deck_.size() < kReshuffleAt) {
         std::cout << "(Shuffling a fresh deck...)\n";
@@ -24,7 +25,7 @@ void Blackjack::playRound(Player& player) {
     if (playerHand_.isBlackjack() || dealerHand_.isBlackjack()) {
         showTable(true);
         settleBet(player);
-        return;
+        return true;
     }
 
     showTable(false);
@@ -33,11 +34,12 @@ void Blackjack::playRound(Player& player) {
     if (playerHand_.isBust()) {
         std::cout << "Bust! You lose " << player.getBet() << " chips.\n";
         player.loseBet();
-        return;
+        return true;
     }
 
     dealerTurn();
     settleBet(player);
+    return true;
 }
 
 void Blackjack::dealInitialCards() {

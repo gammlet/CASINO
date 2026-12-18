@@ -33,8 +33,18 @@ void Casino::run() {
 
         if (choice == cashOut) break;
 
-        games_[choice - 1]->playRound(player_);   // virtual call
-        savePlayer();                             // save after every round
+        Game& game = *games_[choice - 1];
+        while (true) {
+            if (player_.isBroke()) {
+                std::cout << "\nYou're out of chips! The house gives you a fresh "
+                          << kStartingChips << " to start over.\n";
+                player_.setChips(kStartingChips);
+            }
+
+            if (!game.playRound(player_)) break;   // player chose to return to menu
+            savePlayer();                           // save after every hand
+        }
+        savePlayer();
     }
 
     savePlayer();
